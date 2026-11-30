@@ -112,11 +112,7 @@ AIs, from when the owner first said "let's talk" up to today.
   pull a plate, the gap holds that layer's colour-effects.
 
 **Open:**
-- **The wheel's FACE** — what the wheel/container actually LOOKS like. The owner is LEAVING the wheel
-  for now and WILL COME BACK to it. It is parked, not abandoned — and not a problem to keep grinding at.
 - The container's form: astrolabe, geometric origami, the pots, the column, or no furniture.
-- Whether the app should even START with the wheel ("is it necessary to start with the wheel?" —
-  unanswered; "we still don't know what the wheel looks like").
 - Pulling a layer should be a DRAG (hands law), currently a tap in the demo.
 - The colour menu where the person picks their own colours — not built yet.
 - The pen menu (the ten pens) — separate menu, agreed, not built.
