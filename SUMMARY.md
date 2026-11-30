@@ -116,7 +116,8 @@ AIs, from when the owner first said "let's talk" up to today.
   pull a plate, the gap holds that layer's colour-effects.
 
 **Open:**
-- **The wheel's FACE** — what the wheel/container actually LOOKS like. Paused by the owner.
+- **The wheel's FACE** — what the wheel/container actually LOOKS like. The owner is LEAVING the wheel
+  for now and WILL COME BACK to it. It is parked, not abandoned — and not a problem to keep grinding at.
 - The container's form: astrolabe, geometric origami, the pots, the column, or no furniture.
 - Whether the app should even START with the wheel ("is it necessary to start with the wheel?" —
   unanswered; "we still don't know what the wheel looks like").
@@ -166,8 +167,9 @@ the map page. Their designs survive in HANDOFF.md and git history.
 
 ## 8. WHERE WE LEFT OFF (today)
 
-The owner said the wheel is having trouble, left it to one side, and is taking this summary to
-another AI (Claude) so it can catch up — because, in the owner's words, they "seem to be going
-round in circles" with the current coder. The next conversation should START from the open
-questions in section 5, especially: what the wheel/container actually looks like, and whether
-the app even opens with a wheel at all.
+The owner said the wheel is having trouble, is LEAVING it for now — meaning they WILL come
+back to it later — and is taking this summary to another AI (Claude) so it can catch up.
+IMPORTANT: the wheel is PARKED, not abandoned and not a wall to keep hitting. The next
+conversation should NOT reopen the wheel unless the owner brings it back. Work on the other
+open items in section 5 (the colour menu, the pen menu, drag instead of tap, and so on) until
+the owner returns to the wheel.
