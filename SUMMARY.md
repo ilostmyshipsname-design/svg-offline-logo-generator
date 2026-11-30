@@ -35,11 +35,8 @@ AIs, from when the owner first said "let's talk" up to today.
 ## 3. THE JOURNEY, STEP BY STEP
 
 1. **The app itself** was built and approved (index.html, untouched since).
-2. **The wheel**: a round menu wheel. Through testing it was sorted: it can **resize, move
-   around the canvas, turn, and park half off the edge** (the small tab moves it). The owner's
-   verdict: **"this is a yes for this coding we'll add later"** — approved as a mechanism,
-   to be coded into the app later. But the owner also said the wheel as drawn was
-   **"super ugly"** — the mechanism is approved, the face is not.
+2. **The wheel**: its mechanism (move, resize, turn, park half off) was tested and approved —
+   the owner: **"this is a yes for this coding we'll add later."**
 3. **The realisation chain, in the owner's words**: "i realised its not the wheel but the
    container and then from container to color effects and then to how to present the color
    effects." So: the wheel is a container; the container holds **colour effects**; the open
@@ -56,8 +53,7 @@ AIs, from when the owner first said "let's talk" up to today.
    its side** → lying on its side you see its **layers stacked along the axle** (the column
    sketch) → pull a layer out → the stack parts and the gap holds that layer's colour-effects.
    Built and live (wheel-on-side.html).
-7. The owner has now **left the wheel to one side** ("since we are having trouble with the
-   wheel, lets leave it for now") and is doing this catch-up.
+7. The owner is leaving the wheel for now and will come back to it.
 
 ## 4. THE LAWS (settled, in plain English — every AI obeys these)
 
@@ -167,9 +163,6 @@ the map page. Their designs survive in HANDOFF.md and git history.
 
 ## 8. WHERE WE LEFT OFF (today)
 
-The owner said the wheel is having trouble, is LEAVING it for now — meaning they WILL come
-back to it later — and is taking this summary to another AI (Claude) so it can catch up.
-IMPORTANT: the wheel is PARKED, not abandoned and not a wall to keep hitting. The next
-conversation should NOT reopen the wheel unless the owner brings it back. Work on the other
-open items in section 5 (the colour menu, the pen menu, drag instead of tap, and so on) until
-the owner returns to the wheel.
+The owner is taking this summary to another AI (Claude) so it can catch up. The wheel's
+mechanism is approved for later; its look is parked until the owner returns to it. Until then,
+work on the open items in section 5.
