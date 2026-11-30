@@ -16,6 +16,4 @@ For an AI catching up. The full record lives in HANDOFF.md in this repo.
 - Pulling a layer should be a drag, not a tap.
 - The colour menu and the pen menu — not built yet.
 
-**How to work with the owner**: plain English, no jargon; ALWAYS include the live page link; DO NOT RUSH; when the owner asks why something is there, remove it; port working code verbatim; one page at a time; never send the owner to developer sites — live pages and pasted text only.
-
 **The laws** (all settled in HANDOFF.md): word ban · no finger stuff · effects law · whole-device law · container-is-empty-space · unpacking only in the menu · door law · many-circles law · depth law · hands law (drag out, drag back) · space law · effective-and-efficient space · digital space law · turn law · layer law · any-colour law · presence law · words law (pictures, not paragraphs) · furniture rule · one page at a time.
