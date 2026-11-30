@@ -1,19 +1,40 @@
-# SUMMING UP — short version
+# SUMMING UP — the app
 
-For an AI catching up. The full record lives in HANDOFF.md in this repo.
+For an AI catching up. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
 
-**The app**: a personal, 100% offline, single-file HTML SVG logo/design app — index.html, built and working (drawing paper, pinch zoom, save/load). The owner is not a coder, not tech savvy, mobile-only on an 11-inch Android tablet. Several AIs work in parallel; the repo's HANDOFF.md is the source of truth. index.html is untouched and nothing goes into it without the owner's explicit go-ahead.
+**What it is.** An offline SVG logo and vector drawing app in a single HTML file (index.html in this repo, served by GitHub Pages), for an 11-inch tablet with stylus and touch. No accounts, no cloud.
 
-**The wheel — the only agreement about it**: the working wheel (move, resize, turn, park half off) is a yes, to be coded into the app later. The owner is leaving the wheel for now and will come back to it.
+**Sections.** Home (project overview and saved works), Studio (the drawing canvas), Font Studio, Project Manager, and Import & Export. A 3D Spin section is planned last, inside this app. Image Studio was removed, and image editing will happen on the canvas.
 
-**Settled**:
-- Colour EFFECTS, not flat colour chips — ten effects (pencil, ink, watercolour, paint, marker, pastel, metallic, charcoal, spray, chalk), each wearable on ANY colour; the effect-generating code is built and working.
+**What works (verified against this repo's index.html).**
+- Drawing: pen or finger, with shape recognition for lines, circles, ovals, polygons and open strokes.
+- Sides counter: changes the number of sides, accepts typed numbers up to 360, and goes back to the original drawing.
+- Groups: several strokes held together, with one stroke editable inside; groups are permanent, and a Leave Group button replaces ungrouping.
+- Controls: move, resize, rotate, flip on any axis, copy, delete and a 100-step undo.
+- Zoom and layout: a fixed 1000 × 1000 artboard, pinch zoom, and icon-only bottom navigation.
+- Saving: auto-save on the device (svglogo.v1), and the app reopens on the section you left.
+- Undo and Redo buttons currently sit at the BOTTOM of the studio, with Whole Group, the sides counter and the flip axis.
+
+**Decided (in the handoff — not all built yet).**
+- Studio layout, no bars: top edge = Pen, Eraser, Layers, Undo, Redo, with Menu at the top right; left = Colour and Rub; right = Share; bottom = Save, Clear (it asks yes or no) and Tools, which opens upward. NOTE: the current build still has Undo and Redo at the bottom — the decided layout is not yet applied.
+- Pen: a pen manager, with smoothing as a setting under each pen.
+- Eraser: it scrapes away parts of strokes. It never deletes a whole shape.
+- Pull points: dots on a dashed border, with a typed number for how many.
+- Stamps and borders: tools, not drawings. They come from files you add or ones you draw yourself, with no preset gallery.
+- Gestures: pinch means zoom only. There are no zoom buttons and no on-canvas buttons.
+- Import & Export: a planned section, not working yet — import SVG, fonts and images; export SVG and finished logos; save a copy to the device; share a design.
+
+**The colour effects chapter (settled).**
+- Colour EFFECTS, not flat colour chips: ten effects (pencil, ink, watercolour, paint, marker, pastel, metallic, charcoal, spray, chalk), each wearable on ANY colour. The effect-generating code is built, working, and ported verbatim between the demo pages.
 - One layer = one effect worn by every colour the person chose.
 - The colour menu is the only place colours are chosen; a colour chosen exists on every layer.
 
-**Open**:
-- The container's form (astrolabe, origami, the pots, the column, or no furniture) — none chosen.
-- Pulling a layer should be a drag, not a tap.
-- The colour menu and the pen menu — not built yet.
+**Still to settle.**
+- The popups: Tools, Layers and Colour. Accordion menus (sections that fold open with an arrow) and a small set of menu types with one shared look were suggested, not settled.
+- The container's form: astrolabe, geometric origami, the stacking pots, the column sketch, or no furniture at all — none chosen.
+- Pulling a layer should be a drag, not a tap (currently a tap in the demo).
+- The colour menu and the pen menu: agreed as separate menus, not built yet.
 
-**The laws** (all settled in HANDOFF.md): word ban · no finger stuff · effects law · whole-device law · container-is-empty-space · unpacking only in the menu · door law · many-circles law · depth law · hands law (drag out, drag back) · space law · effective-and-efficient space · digital space law · turn law · layer law · any-colour law · presence law · words law (pictures, not paragraphs) · furniture rule · one page at a time.
+**Planned, not built.** Layers, the eraser, a colour wheel with saved palettes, mirror drawing, shape maths, Font Studio, Project Manager, Import & Export, and the 3D section.
+
+**The wheel — the only agreement about it.** The working wheel (move, resize, turn, park half off) is a yes, to be coded into the app later. The owner is leaving the wheel for now and will come back to it.
