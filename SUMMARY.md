@@ -1,6 +1,6 @@
 # SUMMING UP — the app
 
-For an AI catching up. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
+For Claude, to catch up. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
 
 **What it is.** An offline SVG logo and vector drawing app in a single HTML file (index.html in this repo, served by GitHub Pages), for an 11-inch tablet with stylus and touch. No accounts, no cloud.
 
