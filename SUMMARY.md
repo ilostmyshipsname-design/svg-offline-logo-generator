@@ -2,11 +2,11 @@
 
 For Claude, to catch up. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
 
-**What it is.** An offline SVG logo and vector drawing app in a single HTML file (index.html in this repo, served by GitHub Pages), for an 11-inch tablet with stylus and touch. No accounts, no cloud.
+**What it is.** An offline SVG logo and vector drawing app, to be a single HTML file for an 11-inch tablet with stylus and touch. No accounts, no cloud. **The app itself has not been built yet.** index.html (in this repo, served by GitHub Pages) is the MOCK UP only — made early, untouched since, with none of the decided work applied.
 
 **Sections.** Home (project overview and saved works), Studio (the drawing canvas), Font Studio, Project Manager, and Import & Export. A 3D Spin section is planned last, inside this app. Image Studio was removed, and image editing will happen on the canvas.
 
-**What works (verified against this repo's index.html).**
+**What works in the mock up (verified against this repo's index.html).**
 - Drawing: pen or finger, with shape recognition for lines, circles, ovals, polygons and open strokes.
 - Sides counter: changes the number of sides, accepts typed numbers up to 360, and goes back to the original drawing.
 - Groups: several strokes held together, with one stroke editable inside; groups are permanent, and a Leave Group button replaces ungrouping.
