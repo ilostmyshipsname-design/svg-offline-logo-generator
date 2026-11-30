@@ -29,8 +29,14 @@ For Claude, to catch up. The running record lives in HANDOFF.md in this repo. No
 - One layer = one effect worn by every colour the person chose.
 - The colour menu is the only place colours are chosen; a colour chosen exists on every layer.
 
+**Menus and hands (settled).**
+- The tools menu opens as the accordion: rows with the title on the left and an arrow on the right, opening in place and pushing the rows below down. Many sections can stand open at once — opening one does not close the others.
+- Menus are calm moments: you put the stylus down, browse, decide. Nothing is needed from a menu while drawing — the drawing path itself is instant.
+- Two hands: pen and rub are floating buttons near the canvas, one per hand, both draggable, both remembered, far enough apart that a rushed finger never hits the wrong one. Colour's home is the left.
+
 **Still to settle.**
-- The popups: Tools, Layers and Colour. Accordion menus (sections that fold open with an arrow) and a small set of menu types with one shared look were suggested, not settled.
+- The popups: Tools, Layers and Colour. The tools accordion is settled (above); the Layers and Colour popups are not built yet.
+- Side tabs on the screen edge: compared, not settled.
 - The container's form: astrolabe, geometric origami, the stacking pots, the column sketch, or no furniture at all — none chosen.
 - Pulling a layer should be a drag, not a tap (currently a tap in the demo).
 - The colour menu and the pen menu: agreed as separate menus, not built yet.
