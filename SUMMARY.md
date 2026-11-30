@@ -32,28 +32,11 @@ AIs, from when the owner first said "let's talk" up to today.
   a hand sketch of a column. Watch for those.
 - Demo pages are scratchpads; the owner judges by using them on the tablet.
 
-## 3. THE JOURNEY, STEP BY STEP
+## 3. THE JOURNEY, IN THREE LINES
 
 1. **The app itself** was built and approved (index.html, untouched since).
-2. **The wheel**: its mechanism (move, resize, turn, park half off) was tested and approved —
-   the owner: **"this is a yes for this coding we'll add later."**
-3. **The realisation chain, in the owner's words**: "i realised its not the wheel but the
-   container and then from container to color effects and then to how to present the color
-   effects." So: the wheel is a container; the container holds **colour effects**; the open
-   question is **how to present them**.
-4. **Containers were explored**: astrolabe, watch, geometric origami books, tins that unscrew,
-   a cabinet of drawers, stacking pots (the owner's shopping photo — three-tier screw-top pots,
-   colour-coded lids, carry handle), and the **column sketch** (a vertical line with the layers
-   as branches off it).
-5. **The colour effects**: not flat colour chips — **effects** (pencil, ink, watercolour, paint,
-   marker, pastel, metallic, charcoal, spray, chalk), each effect wearable on every colour.
-   The pattern-generating code for all ten effects on any colour is built, working, and ported
-   verbatim page to page.
-6. **The latest working idea** (the owner's own): tap the packed wheel → **the wheel tips onto
-   its side** → lying on its side you see its **layers stacked along the axle** (the column
-   sketch) → pull a layer out → the stack parts and the gap holds that layer's colour-effects.
-   Built and live (wheel-on-side.html).
-7. The owner is leaving the wheel for now and will come back to it.
+2. **The wheel's mechanism** (move, resize, turn, park half off) was tested and approved — the owner: **"this is a yes for this coding we'll add later."** The owner is leaving the wheel for now and will come back to it.
+3. **Then the realisation, in the owner's words**: "its not the wheel but the container and then from container to color effects and then to how to present the color effects." Container forms were explored but **none chosen yet**: astrolabe, geometric origami, the stacking pots, the column sketch, or no furniture at all. What the container holds is settled: **colour effects** — ten effects, any colour, working code.
 
 ## 4. THE LAWS (settled, in plain English — every AI obeys these)
 
