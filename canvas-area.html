@@ -28,7 +28,6 @@
 <div class="block" data-b="pen" aria-label="Pen menu">✏️</div>
 <div class="block" data-b="eraser" aria-label="Eraser menu">🧽</div>
 <div class="block" data-b="colour" aria-label="Colour menu">🎨</div>
-<div class="block" data-b="layers" aria-label="Layers menu">▤</div>
 <div id="toolsBtn" aria-label="Tools menu">☰</div>
 <button id="reset">Put them back</button>
 <script>
@@ -44,7 +43,7 @@ function layout(){
   p.style.top=((innerHeight-size)/2)+'px';
 }
 /* starting spots mean nothing — the four blocks wait in a row along the top */
-var DEFAULT={pen:[.44,.46],eraser:[.485,.46],colour:[.53,.46],layers:[.865,.76]};
+var DEFAULT={pen:[.44,.46],eraser:[.485,.46],colour:[.53,.46]};
 function placeAll(){
   blocks.forEach(function(b){
     var v=saved[b.dataset.b]||DEFAULT[b.dataset.b];
