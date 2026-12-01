@@ -43,7 +43,8 @@
  .sec .ar{transition:transform .25s;font-size:13px}
  .sec.open .ar{transform:rotate(90deg)}
  .sec .body{max-height:0;overflow:hidden;transition:max-height .25s}
- .sec.open .body{max-height:90px;border-top:1px dashed #b8bcbf}
+ .sec.open > .body{max-height:140px;border-top:1px dashed #b8bcbf}
+ .sec .sec .row{padding-left:30px;font-size:15px}
 </style>
 </head>
 <body>
@@ -64,7 +65,12 @@
   </div>
   <div class="sec" data-s="edit">
     <button class="row">Edit <span class="ar">▸</span></button>
-    <div class="body"></div>
+    <div class="body">
+      <div class="sec" data-s="layers">
+        <button class="row">Layers <span class="ar">▸</span></button>
+        <div class="body"></div>
+      </div>
+    </div>
   </div>
 </div>
 <div id="colourPage">
