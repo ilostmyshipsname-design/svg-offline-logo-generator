@@ -12,35 +12,53 @@
    background-image:linear-gradient(#e7e5de 1px,transparent 1px),linear-gradient(90deg,#e7e5de 1px,transparent 1px);
    background-size:5% 5%}
  #paper .margin{position:absolute;inset:5%;border:1.5px dashed #7a95c9}
- #ribbonBtn,#toolsBtn{position:absolute;width:56px;height:56px;border-radius:12px;box-sizing:border-box;
-   background:#fdfcf9;border:1.5px solid #3a3d43;box-shadow:0 3px 10px rgba(0,0,0,.32);
-   display:flex;align-items:center;justify-content:center;font-size:24px;z-index:5;color:#1d1d1f}
- #ribbonBtn{left:0;top:0;touch-action:none;cursor:grab}
- #ribbonBtn:active{cursor:grabbing}
- #toolsBtn{left:0;top:0;touch-action:none;cursor:grab}
- #toolsBtn:active{cursor:grabbing}
+ #ribbonBtn,#toolsBtn{position:absolute;left:0;top:0;width:56px;height:56px;box-sizing:border-box;
+   background:none;border:none;padding:0;display:flex;align-items:center;justify-content:center;
+   font-size:30px;z-index:5;color:#1d1d1f;touch-action:none;cursor:grab;
+   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+ #ribbonBtn:active,#toolsBtn:active{cursor:grabbing}
+ .rb{width:56px;height:56px;box-sizing:border-box;background:none;border:none;padding:0;
+   display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;color:#1d1d1f;
+   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
  #ribbon{position:absolute;width:56px;box-sizing:border-box;left:14px;top:76px;
    display:flex;flex-direction:column;gap:10px;
    transform:translateY(-140%);transition:transform .3s ease;z-index:4}
  #ribbon.open{transform:translateY(0)}
- .rb{width:56px;height:56px;border-radius:12px;box-sizing:border-box;background:#fdfcf9;
-   border:1px solid #6d7276;box-shadow:0 3px 10px rgba(0,0,0,.28);
-   display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:#1d1d1f}
+ .pop{position:absolute;left:68px;width:150px;height:190px;box-sizing:border-box;
+   border:2px dashed #5a5f63;border-radius:12px;background:rgba(253,252,249,.55);
+   opacity:0;transform:scale(.6);transform-origin:top left;transition:opacity .25s,transform .25s;
+   pointer-events:none;z-index:6}
+ .pop.open{opacity:1;transform:scale(1)}
+ #penPop{top:0}
+ #eraserPop{top:66px}
+ #colourPage{position:fixed;inset:0;background:#9aa0a6;display:none;z-index:20;
+   align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;box-sizing:border-box;padding:20px}
+ #colourPage.open{display:flex}
+ #colourPage .c{width:84px;height:84px;border-radius:50%;border:2px dashed #4a4f57}
 </style>
 </head>
 <body>
 <div id="paper"><div class="margin"></div></div>
 <div id="ribbon">
-  <div class="rb" aria-label="Pen menu">✏️</div>
-  <div class="rb" aria-label="Eraser menu">🧽</div>
-  <div class="rb" aria-label="Colour menu">🎨</div>
+  <button class="rb" data-m="pen" aria-label="Pen menu">✏️</button>
+  <button class="rb" data-m="eraser" aria-label="Eraser menu">🧽</button>
+  <button class="rb" data-m="colour" aria-label="Colour menu">🎨</button>
+  <div class="pop" id="penPop"></div>
+  <div class="pop" id="eraserPop"></div>
 </div>
-<div id="ribbonBtn" aria-label="Ribbon menu">⋮</div>
-<div id="toolsBtn" aria-label="Tools menu">☰</div>
+<button id="ribbonBtn" aria-label="Ribbon menu">⋮</button>
+<button id="toolsBtn" aria-label="Tools menu">☰</button>
+<div id="colourPage">
+  <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+  <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+  <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+</div>
 <script>
 var KEY='ribbonpos.v1',KEY2='toolspos.v1';
 var paper=document.getElementById('paper');
 var btn=document.getElementById('ribbonBtn'),rib=document.getElementById('ribbon'),tools=document.getElementById('toolsBtn');
+var colourPage=document.getElementById('colourPage');
+var penPop=document.getElementById('penPop'),eraserPop=document.getElementById('eraserPop');
 var saved=null,saved2=null;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
 try{saved2=JSON.parse(localStorage.getItem(KEY2)||'null')}catch(e){saved2=null}
@@ -83,7 +101,20 @@ function drag(el,onMove){
 }
 drag(btn,function(x,y){if(rib.classList.contains('open')){rib.style.left=x+'px';rib.style.top=(y+62)+'px'}});
 drag(tools);
-btn.addEventListener('click',function(){rib.classList.toggle('open')});
+btn.addEventListener('click',function(){
+  var opening=!rib.classList.contains('open');
+  rib.classList.toggle('open');
+  if(!opening){penPop.classList.remove('open');eraserPop.classList.remove('open')}
+});
+[].forEach.call(document.querySelectorAll('.rb'),function(b){
+  b.addEventListener('click',function(){
+    var m=b.getAttribute('data-m');
+    if(m==='pen'){penPop.classList.toggle('open');eraserPop.classList.remove('open')}
+    else if(m==='eraser'){eraserPop.classList.toggle('open');penPop.classList.remove('open')}
+    else if(m==='colour'){colourPage.classList.add('open')}
+  });
+});
+colourPage.addEventListener('click',function(){colourPage.classList.remove('open')});
 addEventListener('resize',layout);
 layout();
 </script>
