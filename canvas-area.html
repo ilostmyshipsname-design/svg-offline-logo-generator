@@ -28,9 +28,13 @@
    border:2px dashed #5a5f63;border-radius:12px;background:rgba(253,252,249,.55);
    opacity:0;transform:scale(.6);transform-origin:top left;transition:opacity .25s,transform .25s;
    pointer-events:none;z-index:6}
- .pop.open{opacity:1;transform:scale(1)}
+ .pop.open{opacity:1;transform:scale(1);pointer-events:auto}
+ .x{position:absolute;top:2px;right:2px;width:32px;height:32px;background:none;border:none;
+   padding:0;font-size:17px;line-height:1;color:#1d1d1f;cursor:pointer;z-index:3}
+ #toolsMenu .sec + .sec{border-top:2px solid #9aa0a5}
  #penPop{top:0}
  #eraserPop{top:66px}
+ #colourPage .x{position:absolute;top:10px;right:10px;width:44px;height:44px;font-size:22px}
  #colourPage{position:fixed;inset:0;background:#9aa0a6;display:none;z-index:20;
    align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;box-sizing:border-box;padding:20px}
  #colourPage.open{display:flex}
@@ -53,12 +57,13 @@
   <button class="rb" data-m="pen" aria-label="Pen menu">✏️</button>
   <button class="rb" data-m="eraser" aria-label="Eraser menu">🧽</button>
   <button class="rb" data-m="colour" aria-label="Colour menu">🎨</button>
-  <div class="pop" id="penPop"></div>
-  <div class="pop" id="eraserPop"></div>
+  <div class="pop" id="penPop"><button class="x" aria-label="Close pen menu">✕</button></div>
+  <div class="pop" id="eraserPop"><button class="x" aria-label="Close eraser menu">✕</button></div>
 </div>
 <button id="ribbonBtn" aria-label="Ribbon menu">⋮</button>
 <button id="toolsBtn" aria-label="Tools menu">☰</button>
 <div id="toolsMenu">
+  <button class="x" aria-label="Close tools menu">✕</button>
   <div class="sec" data-s="create">
     <button class="row">Create <span class="ar">▸</span></button>
     <div class="body"></div>
@@ -74,6 +79,7 @@
   </div>
 </div>
 <div id="colourPage">
+  <button class="x" aria-label="Close colour page">✕</button>
   <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
   <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
   <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
@@ -151,6 +157,15 @@ tools.addEventListener('click',function(){
   });
 });
 colourPage.addEventListener('click',function(){colourPage.classList.remove('open')});
+[].forEach.call(document.querySelectorAll('.x'),function(x){
+  x.addEventListener('click',function(e){
+    e.stopPropagation();
+    var p=x.parentNode;
+    if(p===colourPage)colourPage.classList.remove('open');
+    else p.classList.remove('open');
+    if(p===tm){[].forEach.call(document.querySelectorAll('#toolsMenu .sec'),function(s){s.classList.remove('open')})}
+  });
+});
 addEventListener('resize',layout);
 layout();
 </script>
