@@ -1,13 +1,13 @@
-# SUMMING UP — the talk
+# SUMMING UP — what is approved
 
-For Claude, to catch up. This covers the talk from its start, up to the wheel, then stops. The wheel is left for now. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
+For Claude, to catch up. This lists what the owner has approved so far — nothing else is decided. The running record lives in HANDOFF.md in this repo. Nothing new is coded without the owner's go-ahead.
 
-**The tools menu (settled).** The owner's "arrow menu" is the accordion: rows with the title on the left and an arrow on the right; pressing a row opens it in place and pushes the rows below down; pressing again tucks it back. Many sections can stand open at once — opening one does not close the others. This is how the TOOLS drawer opens (bottom-up), each tool row explaining itself.
+**1. The menu types.** The tools menu is the accordion: rows with the title on the left and an arrow on the right; pressing a row opens it in place and pushes the rows below down; pressing again tucks it back. Many sections can stand open at once — opening one does not close the others.
 
-**The look of the menus.** A museum of menu looks was built for comparing; the owner liked the arrow menus and is choosing the overall look so the menus do not look disjointed. Side tabs on the screen edge were compared too — not settled.
+**2. Pen and rub — drop and drag.** Pen and rub float near the canvas as draggable buttons: carry one, drop it, it stays and its spot is remembered. A tap on one switches to that tool. One button per hand, far enough apart that a rushed tap never lands on the wrong one. Left-handed mirrors the setup.
 
-**The pace of menus (settled).** Menus happen at a calm pace; drawing happens at a hurried pace. Menus may unfold slowly — rows, explanations, in-place expansion. Anything in the drawing path is instant — one tap. A menu is a moment of deciding: you put the stylus down, browse, pick the pen back up. Nothing is needed from a menu while drawing.
+**3. The colour wheel.** The working colour wheel is approved: it can be resized, moved anywhere on the canvas, and turned. To be coded into the app later.
 
-**Two hands (settled).** The pen follows the eraser's pattern: a floating PEN button near the canvas (draggable, position remembered, tap switches the tool) plus the stationary PEN opener. Pen and rub sit within one comfortable left-hand span — one digit per button, far enough apart that a rushed finger never lands on the wrong one. Left-handed mirrors the setup.
+**4. The wheel menu.** Tapping the wheel opens the wheel menu. That is as far as the work has gone; the wheel is left for now and will come back to it.
 
-**Colour (where it stands).** Colour's home is the left side. Floating colour widgets were compared (dot, puck, half-circle, strip, wheel) — how the left-side colour button looks is not settled.
+Everything else that was discussed is not approved and is not decided.
