@@ -12,10 +12,10 @@
    background-image:linear-gradient(#e7e5de 1px,transparent 1px),linear-gradient(90deg,#e7e5de 1px,transparent 1px);
    background-size:5% 5%}
  #paper .margin{position:absolute;inset:5%;border:1.5px dashed #7a95c9}
- .block{position:absolute;left:0;top:0;box-sizing:border-box;padding:15px 19px;border-radius:14px;
+ .block{position:absolute;left:0;top:0;width:56px;height:56px;border-radius:12px;box-sizing:border-box;
    background:#fdfcf9;border:1px solid #6d7276;box-shadow:0 3px 10px rgba(0,0,0,.28);
-   font-size:15px;font-weight:600;color:#1d1d1f;letter-spacing:.4px;
-   touch-action:none;cursor:grab;white-space:nowrap;z-index:3}
+   display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
+   touch-action:none;cursor:grab;z-index:3;padding:0}
  .block:active{cursor:grabbing}
  #reset{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;
    border:1px solid #6d7276;border-radius:10px;background:#fdfcf9;color:#1d1d1f;
@@ -24,10 +24,10 @@
 </head>
 <body>
 <div id="paper"><div class="margin"></div></div>
-<div class="block" data-b="pen">PEN MENU</div>
-<div class="block" data-b="eraser">ERASER MENU</div>
-<div class="block" data-b="colour">COLOUR MENU</div>
-<div class="block" data-b="layers">LAYERS MENU</div>
+<div class="block" data-b="pen" aria-label="Pen menu">✏️</div>
+<div class="block" data-b="eraser" aria-label="Eraser menu">🧽</div>
+<div class="block" data-b="colour" aria-label="Colour menu">🎨</div>
+<div class="block" data-b="layers" aria-label="Layers menu">▤</div>
 <button id="reset">Put them back</button>
 <script>
 var KEY='canvasblocks.v1';
@@ -42,7 +42,7 @@ function layout(){
   p.style.top=((innerHeight-size)/2)+'px';
 }
 /* starting spots mean nothing — the four blocks wait in a row along the top */
-var DEFAULT={pen:[.04,.05],eraser:[.29,.05],colour:[.55,.05],layers:[.78,.05]};
+var DEFAULT={pen:[.04,.05],eraser:[.22,.05],colour:[.40,.05],layers:[.58,.05]};
 function placeAll(){
   blocks.forEach(function(b){
     var v=saved[b.dataset.b]||DEFAULT[b.dataset.b];
