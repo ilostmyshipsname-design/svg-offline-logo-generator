@@ -17,8 +17,10 @@
    display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
    touch-action:none;cursor:grab;z-index:3;padding:0}
  .block:active{cursor:grabbing}
- #toolsBtn{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:12px;box-sizing:border-box;background:#fdfcf9;border:1.5px solid #3a3d43;box-shadow:0 3px 10px rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;font-size:24px;z-index:2;color:#1d1d1f}
-#reset{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;
+ #toolsBtn,#ribbonBtn{position:absolute;width:56px;height:56px;border-radius:12px;box-sizing:border-box;background:#fdfcf9;box-shadow:0 3px 10px rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;font-size:24px;z-index:2;color:#1d1d1f}
+ #toolsBtn{right:14px;bottom:14px;border:1.5px solid #3a3d43}
+ #ribbonBtn{left:14px;top:14px;border:1.5px solid #3a3d43}
+#reset{position:absolute;right:10px;top:14px;z-index:4;
    border:1px solid #6d7276;border-radius:10px;background:#fdfcf9;color:#1d1d1f;
    font-size:13px;padding:10px 14px}
 </style>
@@ -28,6 +30,7 @@
 <div class="block" data-b="pen" aria-label="Pen menu">✏️</div>
 <div class="block" data-b="eraser" aria-label="Eraser menu">🧽</div>
 <div class="block" data-b="colour" aria-label="Colour menu">🎨</div>
+<div id="ribbonBtn" aria-label="Ribbon menu">⋮</div>
 <div id="toolsBtn" aria-label="Tools menu">☰</div>
 <button id="reset">Put them back</button>
 <script>
