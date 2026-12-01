@@ -17,7 +17,8 @@
    display:flex;align-items:center;justify-content:center;font-size:24px;z-index:5;color:#1d1d1f}
  #ribbonBtn{left:0;top:0;touch-action:none;cursor:grab}
  #ribbonBtn:active{cursor:grabbing}
- #toolsBtn{right:14px;bottom:14px}
+ #toolsBtn{left:0;top:0;touch-action:none;cursor:grab}
+ #toolsBtn:active{cursor:grabbing}
  #ribbon{position:absolute;width:56px;box-sizing:border-box;left:14px;top:76px;
    display:flex;flex-direction:column;gap:10px;
    transform:translateY(-140%);transition:transform .3s ease;z-index:4}
@@ -37,11 +38,12 @@
 <div id="ribbonBtn" aria-label="Ribbon menu">⋮</div>
 <div id="toolsBtn" aria-label="Tools menu">☰</div>
 <script>
-var KEY='ribbonpos.v1';
+var KEY='ribbonpos.v1',KEY2='toolspos.v1';
 var paper=document.getElementById('paper');
-var btn=document.getElementById('ribbonBtn'),rib=document.getElementById('ribbon');
-var saved=null;
+var btn=document.getElementById('ribbonBtn'),rib=document.getElementById('ribbon'),tools=document.getElementById('toolsBtn');
+var saved=null,saved2=null;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
+try{saved2=JSON.parse(localStorage.getItem(KEY2)||'null')}catch(e){saved2=null}
 function layout(){
   var size=Math.min(innerWidth,innerHeight)-24;
   paper.style.width=size+'px';paper.style.height=size+'px';
@@ -52,27 +54,35 @@ function layout(){
   btn.style.transform='translate('+x+'px,'+y+'px)';
   btn._x=x;btn._y=y;
   rib.style.left=x+'px';rib.style.top=(y+62)+'px';
+  var tx=Math.max(6,Math.min(innerWidth-62,(saved2?saved2[0]*innerWidth:innerWidth-70)));
+  var ty=Math.max(6,Math.min(innerHeight-62,(saved2?saved2[1]*innerHeight:innerHeight-70)));
+  tools.style.transform='translate('+tx+'px,'+ty+'px)';
+  tools._x=tx;tools._y=ty;
 }
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify([btn._x/innerWidth,btn._y/innerHeight]))}catch(e){}
+function save(el,k){
+  try{localStorage.setItem(k,JSON.stringify([el._x/innerWidth,el._y/innerHeight]))}catch(e){}
 }
-var d=null;
-btn.addEventListener('pointerdown',function(e){
-  e.preventDefault();
-  try{btn.setPointerCapture(e.pointerId)}catch(_){}
-  d={x:e.clientX,y:e.clientY,ox:btn._x,oy:btn._y};
-});
-btn.addEventListener('pointermove',function(e){
-  if(!d)return;
-  var x=Math.max(6,Math.min(innerWidth-62,d.ox+(e.clientX-d.x)));
-  var y=Math.max(6,Math.min(innerHeight-62,d.oy+(e.clientY-d.y)));
-  btn.style.transform='translate('+x+'px,'+y+'px)';
-  btn._x=x;btn._y=y;
-  if(rib.classList.contains('open')){rib.style.left=x+'px';rib.style.top=(y+62)+'px'}
-});
-function up(){if(d){save();d=null}}
-btn.addEventListener('pointerup',up);
-btn.addEventListener('pointercancel',up);
+function drag(el,onMove){
+  var d=null;
+  el.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+    d={x:e.clientX,y:e.clientY,ox:el._x,oy:el._y};
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!d)return;
+    var x=Math.max(6,Math.min(innerWidth-62,d.ox+(e.clientX-d.x)));
+    var y=Math.max(6,Math.min(innerHeight-62,d.oy+(e.clientY-d.y)));
+    el.style.transform='translate('+x+'px,'+y+'px)';
+    el._x=x;el._y=y;
+    if(onMove)onMove(x,y);
+  });
+  function up(){if(d){save(el,el===btn?KEY:KEY2);d=null}}
+  el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',up);
+}
+drag(btn,function(x,y){if(rib.classList.contains('open')){rib.style.left=x+'px';rib.style.top=(y+62)+'px'}});
+drag(tools);
 btn.addEventListener('click',function(){rib.classList.toggle('open')});
 addEventListener('resize',layout);
 layout();
