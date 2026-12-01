@@ -3,7 +3,7 @@
 ## What the project is
 A single-file, 100% offline vector/logo drawing app (one HTML file: index.html).
 - Runs on an 11-inch Android tablet, touch + stylus. Later to be packaged as an APK.
-- No accounts, no cloud, no trackers, no external links, no dependencies.
+- 100% offline, one HTML file - THE OWNER'S RULING, their exact terms. (An old AI summary invented "no accounts, no cloud, no trackers, no dependencies" as elaborations; the owner never specified those. Do not treat them as owner decisions, and do not add cloud/account/tracking layers - the offline single-file ruling already forbids them.)
 - Owner: a non-coder founder of a heritage & culture company. Uses it for company logos, game titles, presentations, app icons.
 - Owner is mathematically inclined, loves angles and precision, and hates jargon.
 - Hosted for previews via GitHub Pages: https://ilostmyshipsname-design.github.io/svg-offline-logo-generator/
