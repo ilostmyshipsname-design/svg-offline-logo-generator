@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Canvas area — place the menu blocks</title>
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;background:#a8adb2;
+   font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none;
+   -webkit-touch-callout:none}
+ #paper{position:absolute;background:#fbfaf6;border:1px solid #8f9499;box-sizing:border-box;
+   background-image:linear-gradient(#e7e5de 1px,transparent 1px),linear-gradient(90deg,#e7e5de 1px,transparent 1px);
+   background-size:5% 5%}
+ #paper .margin{position:absolute;inset:5%;border:1.5px dashed #7a95c9}
+ .block{position:absolute;left:0;top:0;box-sizing:border-box;padding:15px 19px;border-radius:14px;
+   background:#fdfcf9;border:1px solid #6d7276;box-shadow:0 3px 10px rgba(0,0,0,.28);
+   font-size:15px;font-weight:600;color:#1d1d1f;letter-spacing:.4px;
+   touch-action:none;cursor:grab;white-space:nowrap;z-index:3}
+ .block:active{cursor:grabbing}
+ #reset{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;
+   border:1px solid #6d7276;border-radius:10px;background:#fdfcf9;color:#1d1d1f;
+   font-size:13px;padding:10px 14px}
+</style>
+</head>
+<body>
+<div id="paper"><div class="margin"></div></div>
+<div class="block" data-b="pen">PEN MENU</div>
+<div class="block" data-b="eraser">ERASER MENU</div>
+<div class="block" data-b="colour">COLOUR MENU</div>
+<div class="block" data-b="layers">LAYERS MENU</div>
+<button id="reset">Put them back</button>
+<script>
+var KEY='canvasblocks.v1';
+var saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+var blocks=[].slice.call(document.querySelectorAll('.block'));
+function layout(){
+  var p=document.getElementById('paper');
+  var size=Math.min(innerWidth,innerHeight)-24;
+  p.style.width=size+'px';p.style.height=size+'px';
+  p.style.left=((innerWidth-size)/2)+'px';
+  p.style.top=((innerHeight-size)/2)+'px';
+}
+/* starting spots mean nothing — the four blocks wait in a row along the top */
+var DEFAULT={pen:[.04,.05],eraser:[.29,.05],colour:[.55,.05],layers:[.78,.05]};
+function placeAll(){
+  blocks.forEach(function(b){
+    var v=saved[b.dataset.b]||DEFAULT[b.dataset.b];
+    var x=Math.max(6,Math.min(innerWidth-b.offsetWidth-6,v[0]*innerWidth));
+    var y=Math.max(6,Math.min(innerHeight-b.offsetHeight-6,v[1]*innerHeight));
+    b.style.transform='translate('+x+'px,'+y+'px)';
+    b._x=x;b._y=y;
+  });
+}
+function save(){
+  var out={};
+  blocks.forEach(function(b){out[b.dataset.b]=[b._x/innerWidth,b._y/innerHeight]});
+  try{localStorage.setItem(KEY,JSON.stringify(out))}catch(e){}
+}
+blocks.forEach(function(b){
+  var d=null;
+  b.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    try{b.setPointerCapture(e.pointerId)}catch(_){}
+    d={x:e.clientX,y:e.clientY,ox:b._x,oy:b._y};
+  });
+  b.addEventListener('pointermove',function(e){
+    if(!d)return;
+    var x=Math.max(6,Math.min(innerWidth-b.offsetWidth-6,d.ox+(e.clientX-d.x)));
+    var y=Math.max(6,Math.min(innerHeight-b.offsetHeight-6,d.oy+(e.clientY-d.y)));
+    b.style.transform='translate('+x+'px,'+y+'px)';
+    b._x=x;b._y=y;
+  });
+  function up(){if(d){save();d=null}}
+  b.addEventListener('pointerup',up);
+  b.addEventListener('pointercancel',up);
+});
+document.getElementById('reset').onclick=function(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  saved={};placeAll();
+};
+addEventListener('resize',function(){layout();placeAll()});
+layout();placeAll();
+</script>
+</body>
+</html>
