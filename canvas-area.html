@@ -35,6 +35,15 @@
    align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;box-sizing:border-box;padding:20px}
  #colourPage.open{display:flex}
  #colourPage .c{width:84px;height:84px;border-radius:50%;border:2px dashed #4a4f57}
+ #toolsMenu{position:absolute;width:200px;box-sizing:border-box;background:#fdfcf9;border:1px solid #6d7276;
+   border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:6;display:none;overflow:hidden}
+ #toolsMenu.open{display:block}
+ .sec .row{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+   background:none;border:none;padding:14px;font-size:16px;color:#1d1d1f;font-family:inherit}
+ .sec .ar{transition:transform .25s;font-size:13px}
+ .sec.open .ar{transform:rotate(90deg)}
+ .sec .body{max-height:0;overflow:hidden;transition:max-height .25s}
+ .sec.open .body{max-height:90px;border-top:1px dashed #b8bcbf}
 </style>
 </head>
 <body>
@@ -48,6 +57,16 @@
 </div>
 <button id="ribbonBtn" aria-label="Ribbon menu">⋮</button>
 <button id="toolsBtn" aria-label="Tools menu">☰</button>
+<div id="toolsMenu">
+  <div class="sec" data-s="create">
+    <button class="row">Create <span class="ar">▸</span></button>
+    <div class="body"></div>
+  </div>
+  <div class="sec" data-s="edit">
+    <button class="row">Edit <span class="ar">▸</span></button>
+    <div class="body"></div>
+  </div>
+</div>
 <div id="colourPage">
   <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
   <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
@@ -58,7 +77,7 @@ var KEY='ribbonpos.v1',KEY2='toolspos.v1';
 var paper=document.getElementById('paper');
 var btn=document.getElementById('ribbonBtn'),rib=document.getElementById('ribbon'),tools=document.getElementById('toolsBtn');
 var colourPage=document.getElementById('colourPage');
-var penPop=document.getElementById('penPop'),eraserPop=document.getElementById('eraserPop');
+var penPop=document.getElementById('penPop'),eraserPop=document.getElementById('eraserPop'),tm=document.getElementById('toolsMenu');
 var saved=null,saved2=null;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
 try{saved2=JSON.parse(localStorage.getItem(KEY2)||'null')}catch(e){saved2=null}
@@ -100,11 +119,22 @@ function drag(el,onMove){
   el.addEventListener('pointercancel',up);
 }
 drag(btn,function(x,y){if(rib.classList.contains('open')){rib.style.left=x+'px';rib.style.top=(y+62)+'px'}});
-drag(tools);
+drag(tools,function(x,y){if(tm.classList.contains('open'))placeToolsMenu()});
 btn.addEventListener('click',function(){
   var opening=!rib.classList.contains('open');
   rib.classList.toggle('open');
   if(!opening){penPop.classList.remove('open');eraserPop.classList.remove('open')}
+});
+function placeToolsMenu(){
+  tm.style.left=Math.max(6,Math.min(innerWidth-212,tools._x))+'px';
+  tm.style.top=Math.max(6,tools._y-tm.offsetHeight-8)+'px';
+}
+tools.addEventListener('click',function(){
+  tm.classList.toggle('open');
+  if(tm.classList.contains('open'))placeToolsMenu();
+});
+[].forEach.call(document.querySelectorAll('.sec .row'),function(r){
+  r.addEventListener('click',function(){r.parentNode.classList.toggle('open');placeToolsMenu()});
 });
 [].forEach.call(document.querySelectorAll('.rb'),function(b){
   b.addEventListener('click',function(){
