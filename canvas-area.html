@@ -15,9 +15,9 @@
  #ribbonBtn,#toolsBtn{position:absolute;width:56px;height:56px;border-radius:12px;box-sizing:border-box;
    background:#fdfcf9;border:1.5px solid #3a3d43;box-shadow:0 3px 10px rgba(0,0,0,.32);
    display:flex;align-items:center;justify-content:center;font-size:24px;z-index:4;color:#1d1d1f}
- #ribbonBtn{left:14px;top:14px}
- #toolsBtn{right:14px;bottom:14px}
- #ribbon{position:absolute;left:14px;top:78px;width:56px;box-sizing:border-box;
+ #ribbonBtn{left:11px;top:11px}
+ #toolsBtn{right:11px;bottom:11px}
+ #ribbon{position:absolute;left:11px;top:75px;width:56px;box-sizing:border-box;
    display:flex;flex-direction:column;gap:10px;
    transform:translateY(-140%);transition:transform .3s ease;z-index:3}
  #ribbon.open{transform:translateY(0)}
@@ -37,11 +37,13 @@
 <div id="toolsBtn" aria-label="Tools menu">☰</div>
 <script>
 var paper=document.getElementById('paper');
+var RAIL=78; /* grey band on the left and at the bottom — the controls live here, never on the paper */
 function layout(){
-  var size=Math.min(innerWidth,innerHeight)-24;
+  var availW=innerWidth-RAIL-14, availH=innerHeight-14-RAIL;
+  var size=Math.max(120,Math.min(availW,availH)-24);
   paper.style.width=size+'px';paper.style.height=size+'px';
-  paper.style.left=((innerWidth-size)/2)+'px';
-  paper.style.top=((innerHeight-size)/2)+'px';
+  paper.style.left=(RAIL+(availW-size)/2)+'px';
+  paper.style.top=(14+(availH-size)/2)+'px';
 }
 var btn=document.getElementById('ribbonBtn'),rib=document.getElementById('ribbon');
 btn.addEventListener('click',function(){rib.classList.toggle('open')});
